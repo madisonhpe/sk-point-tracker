@@ -1,0 +1,26 @@
+{% extends "index.html" %}
+{%block title %} Leaderboard {% endblock %}
+{%block content %}
+
+			<div class = "leader">
+				<h1> Sigma Kappa Overall Point Leaderboard </h1>
+			</div>
+		
+			<div class="table">
+				<table>
+					<tr>
+						<th> Member Name </th>
+						<th> Total Points </th>
+					</tr>
+						{%for info in leaderboard %}
+						<tr>
+							<td> {{ info['username'] }} </td>
+							<td> {{ info['total_points'] }} </td>
+						{% endfor %}
+						</tr>
+				</table>
+			</div>
+{% endblock %}
+</body>
+</html>
+

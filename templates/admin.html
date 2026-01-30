@@ -1,0 +1,51 @@
+{%extends "index.html" %}
+{% block title%} Admin Dashboard {%endblock %}
+{%block content %}
+
+			<main class ="admin-dashboard">
+				<h1> Welcome to the Admin Dashboard</h1>	
+
+				<div class="table">
+						<table>
+							<thead>
+								<tr>
+								<th> Member Name </th>
+								{% for category in category_names %}
+									<th> {{ category['category'] }}</th>
+								{%endfor%}
+								<th> Update Points </th>
+								</tr>
+							</thead>
+						<tbody>
+							{% for user in users %}
+							<tr> 
+								<td>{{ user['username'] }}</td>
+
+								{% for category in categories %}
+								{% if user['username'] == category['username'] %}
+									<form method = "POST" action = "/admin">
+							<td>
+											<input type = "checkbox" name = "checked" value = "{{ category['id']}}"
+											{% if category['checked'] == 'true' %} checked {%endif%}>
+							</td>
+								{%endif%}
+								{% endfor %}
+
+								<td>
+
+								<input type = "hidden" name = "username" value = "{{user['username']}}">
+								<button type = "submit" class = "button1" > Update {{user['username']}}'s Points </button>
+
+								</td>
+
+								</tr>
+									</form>
+									{%endfor%}
+						</tbody>
+						</table>
+				</div>
+			</main>
+			
+{%endblock %}
+</body>
+</html>

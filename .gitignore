@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Database
+*.db
+
+# Environment / secrets
+.env
+key.py
+
+
+
+

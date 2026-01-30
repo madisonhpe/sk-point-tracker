@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang = "en">
+	<head>
+		<title> {{"SK Point Tracker"}}</title>
+		<meta charset=utf-8>
+		<meta name=viewport content="width=device-width;initial-scale=1.0">
+		{% block stylesheet %}
+		<link rel=stylesheet href="{{url_for('static',filename='style.css')}}">
+		{% endblock stylesheet %}
+	</head>
+	<body>
+
+		{% if session.get('user_id') %}
+		<nav>
+			<h1> Sigma Kapppa Point Tracker </h1>
+			<ul>
+				<li><a href="{{ url_for('index') }}">Home</a></li>
+				{% if session['role'] == 'member' %}
+					<li><a href="{{ url_for('dashboard') }}">Member Dashboard</a></li>
+					<li><a href="{{ url_for('events') }}" >Events</a></li>
+					<li><a href="{{ url_for('leaderboard')}}" >Leaderboard</a></li>
+				{%endif%}
+				{% if session['role'] == 'admin' %}
+					<li><a href="{{ url_for('admin')}}" >Admin Dashboard</a></li>
+				{%endif%}
+				<li><a href="{{ url_for('logout')}}" >Logout</a></li>
+			</ul>
+		</nav>
+		{%endif%}
+	{% block content %}
+		<header>
+			<h2> Welcome to the Sigma Kappa Point Tracking System, {{username}}</h2>
+			{% if session['role'] == 'member' %}
+				<p> Track your points, view upcoming events, check the leaderboard and access resources</p>
+				<a href="{{url_for('dashboard')}}" class="btn">View Your Points</a>
+				<a href="{{url_for('events')}}" class = "btn">View Upcoming Events</a>
+				<a href="{{url_for('leaderboard')}}" class="btn">View The Leaderboard</a>
+			{%endif%}
+		</header>
+	{% endblock %}
+</body>
+</html>

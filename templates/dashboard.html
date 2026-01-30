@@ -1,0 +1,24 @@
+{% extends "index.html" %}
+{%block title %} Member Dashboard {% endblock %}
+{%block content %}
+
+			<main class ="dashboard">
+
+				<h1> Welcome, {{username}}! </h1>
+				<p> Your current points: <span class ="border">{{cnt}} / 10</span></p>
+			
+			<div class ="checkbox">
+				<h2> Categories to complete:</h2>
+				<form>
+					{% for category in categories %}
+					<label>
+						<input type = "checkbox" disabled {{"checked" if category['checked'] == "true"}}>
+						{{ category['category'] }}
+					</label><br>
+					{% endfor %}
+				</form>
+			</div>
+			</main>
+{%endblock%}
+</body>
+</html>
