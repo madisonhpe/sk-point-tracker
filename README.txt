@@ -1,40 +1,61 @@
-SK Point Tracker Database Information
+SK POINT TRACKER DATABASE
 
--- Member Login: --
+This project is a database system to track and update points for members.
+It includes member and admin roles and a menu-driven interface (or script) to manage points.
+
+LOGIN CREDENTIALS (EXAMPLE)
+
+Use these example accounts to test the system:
+
+-- Member Login --
 Username: member1
-Password: password1
+Password: examplepassword
 
--- Admin Login: --
+-- Admin Login --
 Username: admin1
-Password: password1
+Password: examplepassword
 
-- This is how you will update the member points:
-- Check off the category aligned with their username
-- Then check update points for (member name)
-- ONLY ONE CAN BE UPDATED AT ONCE FOR NOW
+Note: For security, these passwords are examples.
 
-----------------------------------------------------------------------------------------------------
+USAGE NOTES
 
--- SQL Database: "SKpoints.db" --
+To update member points:
 
-Table 1: users (used to store the contents of specific users)
+Select the category aligned with the member’s username.
+
+Update points for the selected member.
+
+Only one member can be updated at a time.
+
+DATABASE STRUCTURE
+
+Database file: SKpoints.db
+
+users
+Stores user credentials and roles:
 - id
 - username
-- password 
+- password
 - role
 
-Table 2: member_points (used to track points for the members)
+member_points
+Tracks total points for members:
 - id
-- username (refrenced through users)
-- total_points (to update point value)
+- username (references users)
+- total_points
 
-Table 3: point_cat (used to align the points with the categories checked)
+point_cat
+Links members to categories:
 - id
-- username 
+- username
 - category
 
-Table 4: category_name (used to be able to have multiple users)
+category_name
+Stores available categories:
 - id
 - category
 
-----------------------------------------------------------------------------------------------------
+NOTES
+- All tables work together to track and update member points based on categories.
+
+- The database is pre-populated with sample data for testing.
